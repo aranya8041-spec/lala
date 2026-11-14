@@ -1,0 +1,95 @@
+:root {
+  --bg: #f5f5f7; --card: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --line: #e5e5ea;
+  --blue: #0071e3; --blue-dark: #0062c4; --green: #1d8a3a; --red: #d70015; --orange: #b25e00;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans Thai", "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; letter-spacing: -0.01em;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2 { font-weight: 600; letter-spacing: -0.02em; }
+h2 { font-size: 1.4rem; }
+.text-muted-apple { color: var(--muted); }
+.error-text { color: var(--red); font-size: .9rem; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 20; height: 52px; display: flex; align-items: center;
+  background: rgba(245, 245, 247, .8); backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0, 0, 0, .08);
+}
+.brand { font-weight: 600; color: var(--text); font-size: 1.05rem; }
+.brand:hover { text-decoration: none; }
+.nav-item-link { color: var(--text); font-size: .9rem; opacity: .85; }
+.nav-item-link.muted { color: var(--muted); }
+.nav-item-link.router-link-exact-active { color: var(--blue); opacity: 1; font-weight: 500; }
+.nav-item-link:hover { text-decoration: none; opacity: 1; }
+
+.page { max-width: 720px; padding-top: 3rem; padding-bottom: 4rem; }
+.page.narrow { max-width: 600px; }
+.page.wide { max-width: 1080px; padding-top: 2rem; }
+.hero { text-align: center; margin-bottom: 2rem; }
+.hero h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; margin-bottom: .5rem; }
+.hero p { color: var(--muted); font-size: 1.1rem; margin: 0; }
+
+.card-apple { background: var(--card); border-radius: 20px; padding: 1.75rem; box-shadow: 0 2px 20px rgba(0, 0, 0, .05); }
+.form-card { padding: 2rem; }
+.border-bottom-soft { border-bottom: 1px solid var(--line); }
+
+.form-label { font-size: .85rem; font-weight: 500; color: var(--muted); margin-bottom: .35rem; }
+.form-control { border: 1px solid var(--line); background: #fbfbfd; border-radius: 12px; padding: .7rem .9rem; font-size: 1rem; }
+.form-control:focus { background: #fff; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(0, 113, 227, .15); }
+
+.btn { border-radius: 980px; font-weight: 500; padding: .65rem 1.4rem; border: 0; }
+.btn-apple { background: var(--blue); color: #fff; }
+.btn-apple:hover, .btn-apple:focus { background: var(--blue-dark); color: #fff; }
+.btn-apple:disabled { background: var(--blue); opacity: .6; color: #fff; }
+.btn-apple-light { background: rgba(0, 113, 227, .1); color: var(--blue); }
+.btn-apple-light:hover { background: rgba(0, 113, 227, .18); color: var(--blue); }
+.btn-sm { padding: .35rem .9rem; font-size: .85rem; }
+.btn-approve { background: var(--green); color: #fff; }
+.btn-approve:hover { background: #167030; color: #fff; }
+.btn-reject { background: rgba(215, 0, 21, .1); color: var(--red); }
+.btn-reject:hover { background: rgba(215, 0, 21, .18); color: var(--red); }
+.btn-link { text-decoration: none; }
+
+.segmented { display: flex; flex-wrap: wrap; gap: 4px; background: #ececf0; padding: 4px; border-radius: 12px; }
+.segmented button { flex: 1 1 auto; border: 0; background: transparent; border-radius: 9px; padding: .5rem .8rem; font-size: .9rem; color: var(--text); transition: background .15s; }
+.segmented button.active { background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .12); font-weight: 500; }
+.days-note { background: #f0f6ff; color: var(--blue); border-radius: 12px; padding: .65rem 1rem; font-size: .95rem; }
+
+.success .check { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 1rem; background: var(--green); color: #fff; font-size: 2rem; line-height: 64px; }
+.code-box { display: inline-block; background: var(--bg); border-radius: 14px; padding: .8rem 1.6rem; font-size: 1.4rem; font-weight: 600; letter-spacing: .06em; }
+
+.status-badge { display: inline-block; padding: .25rem .75rem; border-radius: 980px; font-size: .8rem; font-weight: 500; white-space: nowrap; }
+.status-badge.pending { background: #fff4e0; color: var(--orange); }
+.status-badge.approved { background: #e6f5ea; color: var(--green); }
+.status-badge.rejected { background: #fde8ea; color: var(--red); }
+
+.detail-list { margin: 0; }
+.detail-list > div { display: flex; gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--line); }
+.detail-list dt { flex: 0 0 130px; font-weight: 400; color: var(--muted); font-size: .9rem; }
+.detail-list dd { margin: 0; flex: 1; word-break: break-word; }
+
+.login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
+.login-card { width: 100%; max-width: 380px; padding: 2.25rem; }
+.login-card h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+
+.stat-card { width: 100%; text-align: left; border: 2px solid transparent; background: var(--card); border-radius: 18px; padding: 1.1rem 1.25rem; box-shadow: 0 2px 20px rgba(0, 0, 0, .05); display: flex; flex-direction: column; transition: border-color .15s; }
+.stat-card.active { border-color: var(--blue); }
+.stat-label { color: var(--muted); font-size: .85rem; }
+.stat-value { font-size: 2rem; font-weight: 600; line-height: 1.2; }
+.table-apple { --bs-table-bg: transparent; }
+.table-apple th { font-weight: 500; font-size: .8rem; color: var(--muted); background: #fafafc; border-bottom: 1px solid var(--line); padding: .8rem 1rem; }
+.table-apple td { padding: .9rem 1rem; border-color: var(--line); }
+
+.overlay { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .3); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 1rem; overflow-y: auto; }
+.sheet { background: var(--card); border-radius: 24px; padding: 1.75rem; width: 100%; max-width: 520px; box-shadow: 0 20px 60px rgba(0, 0, 0, .25); animation: pop .18s ease-out; margin: auto; }
+@keyframes pop { from { transform: scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@media (max-width: 575px) {
+  .detail-list > div { flex-direction: column; gap: .1rem; }
+  .detail-list dt { flex: none; }
+  .form-card { padding: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
